@@ -1,0 +1,14 @@
+use std::fs;
+
+pub fn read_ints(path: &str) -> Vec<i64> {
+    fs::read_to_string(path)
+        .expect("should be able to read the file")
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| {
+            line.trim()
+                .parse::<i64>()
+                .expect("line should be an integer")
+        })
+        .collect()
+}
