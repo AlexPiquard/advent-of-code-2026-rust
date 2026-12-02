@@ -12,3 +12,7 @@ pub fn read_ints(path: &str) -> Vec<i64> {
         })
         .collect()
 }
+
+pub fn read_string(path: &str) -> String {
+    fs::read_to_string(path).expect("should be able to read the file")
+}
